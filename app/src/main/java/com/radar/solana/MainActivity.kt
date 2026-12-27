@@ -59,8 +59,8 @@ fun RadarDashboard() {
             .background(Color(0xFF0D1117))
             .padding(16.dp)
     ) {
-        Text("📡 Solana News Radar", color = Color(0xFF14F195), fontSize = 24.sp, fontWeight = FontWeight.Bold)
-        Text("Creador ≤5% | Top10 ≤20% | Anti-Bundling + Alerta Venta", color = Color.Gray, fontSize = 12.sp)
+        Text("Solana News Radar", color = Color(0xFF14F195), fontSize = 24.sp, fontWeight = FontWeight.Bold)
+        Text("Creador <=5% | Top10 <=20% | Anti-Bundling + Alerta Venta", color = Color.Gray, fontSize = 12.sp)
         Spacer(modifier = Modifier.height(16.dp))
 
         Card(
@@ -95,7 +95,7 @@ fun RadarDashboard() {
                 OutlinedButton(
                     onClick = { RadarService.triggerTestAlert(context) },
                     modifier = Modifier.fillMaxWidth()
-                ) { Text("🔔 Simular Alerta de Prueba", color = Color(0xFF58A6FF), fontSize = 12.sp) }
+                ) { Text("Simular Alerta de Prueba", color = Color(0xFF58A6FF), fontSize = 12.sp) }
             }
         }
 
@@ -111,6 +111,10 @@ fun RadarDashboard() {
 
 @Composable
 fun GemCard(gem: GemAlert, context: Context) {
+    val uDex = "https://" + "https://dexscreener.com" + gem.ca
+    val uBuy = "https://" + "jup.ag/swap/SOL-" + gem.ca
+    val uSell = "https://" + "jup.ag/swap/" + gem.ca + "-SOL"
+
     Card(
         colors = CardDefaults.cardColors(containerColor = Color(0xFF1F242D)),
         shape = RoundedCornerShape(12.dp),
@@ -127,9 +131,9 @@ fun GemCard(gem: GemAlert, context: Context) {
             }
             Spacer(modifier = Modifier.height(4.dp))
             Text("CA: ${gem.ca}", color = Color.LightGray, fontSize = 11.sp)
-            Text("MCap: $${gem.mcap.toInt()} | Liq: $${gem.liquidity.toInt()} | ✅ ${gem.securityInfo}", color = Color.Gray, fontSize = 12.sp)
+            Text("MCap: $${gem.mcap.toInt()} | Liq: $${gem.liquidity.toInt()} | ${gem.securityInfo}", color = Color.Gray, fontSize = 12.sp)
             Text(
-                text = if (gem.exitAlertSent) "🔴 Alerta de venta disparada" else "🟢 Vigilando sobreventa cada 8s...",
+                text = if (gem.exitAlertSent) "ALERTA DE VENTA DISPARADA" else "Vigilando sobreventa cada 8s...",
                 color = if (gem.exitAlertSent) Color(0xFFFF7B72) else Color(0xFF3FB950),
                 fontSize = 11.sp,
                 fontWeight = FontWeight.SemiBold
@@ -147,21 +151,21 @@ fun GemCard(gem: GemAlert, context: Context) {
                 ) { Text("Copiar", color = Color.White, fontSize = 11.sp) }
 
                 Button(
-                    onClick = { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://dexscreener.com{gem.ca}"))) },
+                    onClick = { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(uDex))) },
                     colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF238636)),
                     modifier = Modifier.weight(1f),
                     contentPadding = PaddingValues(horizontal = 4.dp)
-                ) { Text("Gráfico", color = Color.White, fontSize = 11.sp) }
+                ) { Text("Grafico", color = Color.White, fontSize = 11.sp) }
 
                 Button(
-                    onClick = { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://jup.ag{gem.ca}"))) },
+                    onClick = { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(uBuy))) },
                     colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF8957E5)),
                     modifier = Modifier.weight(1f),
                     contentPadding = PaddingValues(horizontal = 4.dp)
                 ) { Text("Comprar", color = Color.White, fontSize = 11.sp) }
 
                 Button(
-                    onClick = { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://jup.ag{gem.ca}-SOL"))) },
+                    onClick = { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(uSell))) },
                     colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFDA3633)),
                     modifier = Modifier.weight(1f),
                     contentPadding = PaddingValues(horizontal = 4.dp)
