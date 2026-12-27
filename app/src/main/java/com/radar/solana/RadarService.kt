@@ -45,12 +45,12 @@ class RadarService : Service() {
     private val alertados = mutableSetOf<String>()
     private var isRunning = false
 
-    private val urlNews = "https://" + "https://google.com"
-    private val urlDexSearch = "https://" + "https://dexscreener.com"
-    private val urlDexTokens = "https://" + "https://dexscreener.com"
+    private val urlNews = "https://google.com"
+    private val urlDexSearch = "https://dexscreener.com"
+    private val urlDexTokens = "https://dexscreener.com"
     private val urlRugCheck = "https://" + "api.rugcheck.xyz/v1/tokens/"
-    private val urlSolanaRpc = "https://" + "https://solana.com"
-    private val urlDexWeb = "https://" + "https://dexscreener.com"
+    private val urlSolanaRpc = "https://solana.com"
+    private val urlDexWeb = "https://dexscreener.com"
     private val urlJupiter = "https://" + "jup.ag/swap/"
 
     companion object {
